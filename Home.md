@@ -15,37 +15,38 @@ Smart-doc是基于java开发用于解决java web restful接口文档书写难和
 
 ```java
 public class User {
-/**
-* user name
-*/
-@NotEmpty
-@Length(max = 5)
-private String name;
+   /**
+    * user name
+    */
+    @NotEmpty
+    @Length(max = 5)
+    private String name;
 
-/**
-* alias
-* @since 2.0
-*/
-private String alias;
+   /**
+    * alias
+    * @since 2.0
+    */
+    private String alias;
 
-/**
-* birthday
-*/
-@NotBlank(message = "birthday can't be null")
-@Pattern(regexp = "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", message = "Birth date format is incorrect.")
-private String birthday;
-/**
-* age
-*/
-@Min(value = 0)
-private Integer age;
+   /**
+    * birthday
+    */
+    @NotBlank(message = "birthday can't be null")
+    @Pattern(regexp = "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", message = "Birth date format is incorrect.")
+    private String birthday;
+
+   /**
+    * age
+    */
+    @Min(value = 0)
+    private Integer age;
 
 }
 
 
 ```
 
-参数请求文档：
+Request-example：
 
 | Parameter | Type | Description | Required |Since
 | --- | --- | --- | --- |---
