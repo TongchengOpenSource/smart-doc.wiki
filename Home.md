@@ -260,7 +260,7 @@ Version	|Time	|Status|Author	|Remarks
 
 # Generate and display html documents in the Spring Boot project
 
-Smart-doc supports direct generation of html static documents. It is recommended that the generated documents be placed in the directory of the project src/main/resources/static/doc . After deploying the service, go directly to http://localhost:8080/doc/api.html You can see a html document with a perfect bookmark like gitbook. The style of the document is simple and clear. The steps are as follows:
+Smart-doc supports direct generation of html static documents. It is recommended that the generated documents be placed in the directory of the project `src/main/resources/static/doc` . After deploying the service, go directly to http://localhost:8080/doc/api.html You can see a html document with a perfect bookmark like gitbook. The style of the document is simple and clear. The steps are as follows:
 
 ## 3.1 Generate html documents
 
