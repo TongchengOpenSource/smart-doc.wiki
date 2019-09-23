@@ -46,7 +46,7 @@ public class User {
 
 ```
 
-Request-example：
+**Request-example:**
 
 | Parameter | Type | Description | Required |Since
 | --- | --- | --- | --- |---
@@ -65,31 +65,31 @@ smart-doc能够解析fastjson的JSONField注解的name属性值和spring boot原
 
 ```
 public class User {
-/**
-* user name
-*/
-@NotEmpty
-@Length(max = 5)
-private String name;
+   /**
+    * user name
+    */
+    @NotEmpty
+    @Length(max = 5)
+    private String name;
 
-/**
-* alias
-* @since 2.0
-*/
-private String alias;
+   /**
+    * alias
+    * @since 2.0
+    */
+    private String alias;
 
-/**
-* birthday
-*/
-@NotBlank(message = "birthday can't be null")
-@Pattern(regexp = "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", message = "Birth date format is incorrect.")
-private String birthday;
-/**
-* age
-*/
-@Min(value = 0)
-private Integer age;
+   /**
+    * birthday
+    */
+    @NotBlank(message = "birthday can't be null")
+    @Pattern(regexp = "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", message = "Birth date format is incorrect.")
+    private String birthday;
 
+   /**
+    * age
+    */
+    @Min(value = 0)
+    private Integer age;
 }
 
 
