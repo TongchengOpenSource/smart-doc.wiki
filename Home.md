@@ -1,17 +1,14 @@
-Smart-doc从2018年8月在中国开源以来获得了很多年轻java web应用开发者的喜爱。在这里非常感谢那些敢于尝试用Smart-doc去帮助自己更快速完成工作的开发者。
-这里也将它分享给全球的java web应用开发者。
+Smart-doc has been loved by many young Java web application developers since it was opened in China in August 2018. I am very grateful to the developers who dare to try to use Smart-doc to help them get their work done faster. It is also shared here with java web application developers around the world.
 
-# 一、简介
+#  Introduce
 
-Smart-doc是基于java开发用于解决java web restful接口文档书写难和生成难的问题，
-是为了帮助java web开发者能够仅仅通过在开发时写上规范的java标准注释就能快速生成一个简洁明了的接口文档，
-同时也让开发者能够拥有一份简洁漂亮的代码，不被没有必要的代码所污染。
+Smart-doc is based on java development to solve the problem of difficult and difficult to write java web restful interface documents. It is to help java web developers to quickly generate a simple and clear way by simply writing the standard java standard comments during development. The interface documentation also allows developers to have a simple and beautiful code that is not contaminated by unnecessary code.
 
-# 二、特殊功能介绍
+# Features
 
-## 2.1 JSR303支持
+##  2.1 JSR303 support
 
-在当前许多的web项目中，我们都会直接使用JSR303来验证参数的合法性包括检验参数是否为必须参数等，smart-doc本身是为了帮助开发人员少去写一些无用的东西，整合标准的开发规范去帮助快速的生成文档。因此smart-doc自诞生那一刻起就已经支持JRS303验证规范。只要你写在字段上加了JSR303的验证注解或者是hibernate-validate的注解。smart-doc在输出请求参数文档时自动填写参数必填为true。请看代码片段：
+In many current web projects, we will use JSR303 directly to verify the legality of the parameters, including whether the parameters are mandatory parameters, etc. Smart-doc itself is to help developers write less useless things, integrate standard development specifications. To help quickly generate documentation. Therefore, smart-doc has supported the JRS303 verification specification since its inception. As long as you write on the field, add the JSR303 validation annotation or the hibernate-validate annotation. The smart-doc auto-fill parameter when outputting the request parameter document is required to be true. Look at the code snippet:
 
 ```java
 public class User {
@@ -55,13 +52,13 @@ public class User {
 | birthday | string | birthday | true |-
 | age | int | age | false |-
 
-## 2.2 响应字段忽略
+## 2.2 Response field ignored
 
-smart-doc能够自动解析fastjson和jackson的忽略字段注解正确输出到文档中。这个比较简单就不详细介绍了。
+Smart-doc automatically parses fastjson and jackson's ignored field annotations correctly into the document. This is relatively simple and will not be described in detail.
 
-## 2.3 json数据响应字段别名识别
+##  2.3 json data response field alias identification
 
-smart-doc能够解析fastjson的JSONField注解的name属性值和spring boot原始的jackson的JsonProperty注解value属性值来自动完成别名输出。做过json字段忽略都知道，这里简单介绍。
+Smart-doc can parse the name attribute value of fastjson's JSONField annotation and the value of the value of the spring Jackson's original Jackson's JsonProperty annotation to automatically complete the alias output. I have seen the json field ignore, here is a brief introduction.
 
 ```
 public class User {
@@ -117,9 +114,9 @@ public class User {
 
 ```
 
-## 2.4 请求参数忽略
+## 2.4 Request parameters are ignored
 
-开发中有时候我们可能有时候会直接使用数据库的对象模型去直接接收参数，但是像createTime、updateTime这样的字段我们是不希望输出到请求参数接口文档中。对于返回数据来说，其实比较好处理，smart-doc本身能够识别fastjson和jackson的字段忽略注解来过滤掉。对请求参数来说针对这种都没有好的解决，很多文档工具是通过添加注解，smart-doc经过使用频率和遵循不引入注解的原则，添加一个注释tag来提供请求参数过滤，这个注释tag定义为ignore。 注意：该功能在1.5版本才会有。
+Sometimes in development, we may use the object model of the database directly to receive parameters directly, but fields like createTime and updateTime do not want to be output to the request parameter interface document. For the return data, it is actually better to handle, smart-doc itself can identify the fastjson and jackson fields to ignore the comments to filter out. There is no good solution to this for request parameters. Many documentation tools add annotations. Smart-doc adds request tags to provide request parameter filtering by using frequency and following the principle of not introducing annotations. This annotation tag definition For ignore. Note: This feature will only be available in version 1.5.
 
 ```java
 public class User {
@@ -146,16 +143,15 @@ public class User {
 
 ```
 
-在Controller层用`@RequestBody User user`作为参数接收，smart-doc输出的请求参数文档：
-
+In the Controller layer, the `@RequestBody User user` used as the parameter to receive, and the request parameter document output by smart-doc:
 | Parameter | Type | Description | Required |Since
 | --- | --- | --- | --- |---
 | userName | string | user name | false |-
 | gender | int | gender | true |-
 
-## 2.5 参数自动模拟值生成
+## 2.5 Parameter automatic analog value generation
 
-smart-doc为了尽量减少开发人员和测试人员造参数值的时间，针对常见的字段类型和常用字段命名规则提供自动造参数值的功能。下面直接看用例:
+In order to minimize the time for developers and testers to create parameter values, smart-doc provides automatic parameter values ​​for common field types and common field naming rules. Let's look directly at the use case:
 
 ```
 public class User {
@@ -202,7 +198,7 @@ public class User {
 
 ```
 
-下面是smart-doc自定生成文档中响应数据，这个数据全部依赖源码来推导完成。
+The following is the response data in the smart-doc custom generated document, which relies on the source code to derive the completion.
 
 **Response-fields:**
 
@@ -231,9 +227,9 @@ public class User {
 
 ```
 
-## 2.6 添加文档变更记录
+## 2.6 Adding a Document Change Record
 
-在1.7版本开始，smart-doc添加了文档变更记录的记录功能，生成的文档更加符合实际的文档交互场景。该功能需要在选择使用allInOne设置的时候才生效。 使用方式如下：
+Since version 1.6.1, smart-doc has added the record function of document change records, and the generated documents are more in line with the actual document interaction scenarios. This feature only takes effect when you choose to use the allInOne setting. The usage is as follows:
 
 ```
 ApiConfig config = new ApiConfig();
@@ -254,20 +250,19 @@ config.setRevisionLogs(
 
 ```
 
-变更记录在文档头部，markdown样式如下
+The change is recorded in the header of the document, and the markdown style is as follows
 
-| 版本 | 时间 | 状态 | 作者 | 备注 |
-| --- | --- | --- | --- | --- |
-| V1.0 | 2018/12/15 | 创建 | chen | 测试 |
-| V2.0 | 2018/12/16 | 修改 | chen2 | 测试2 |
+Version	|Time	|Status|Author	|Remarks
+| V1.0 | 2018/12/15 | create | chen | test |
+| V2.0 | 2018/12/16 | modify | chen2 | test2 |
 
-# 三、在Spring Boot项目中生成和展示html文档
+# Generate and display html documents in the Spring Boot project
 
-smart-doc支持直接生成html静态文档，推荐生成的文档放到项目`src/main/resources/static/doc`的目录下，部署好服务后直接访问`http://localhost:8080/doc/api.html`即可看到一个类似gitbook带完美书签的html文档，文档风格简洁明了。操作步骤如下：
+Smart-doc supports direct generation of html static documents. It is recommended that the generated documents be placed in the directory of the project src/main/resources/static/doc . After deploying the service, go directly to http://localhost:8080/doc/api.html You can see a html document with a perfect bookmark like gitbook. The style of the document is simple and clear. The steps are as follows:
 
-## 3.1 生成html文档
+## 3.1 Generate html documents
 
-编写生成文档的单元测试；代码如下：
+Write a unit test that generates the document; the code is as follows:
 
 ```
     /**
@@ -299,15 +294,15 @@ smart-doc支持直接生成html静态文档，推荐生成的文档放到项目`
 
 ```
 
-## 3.2 修改服务配置
+## 3.2 Modifying Service Configuration
 
-如果`Spring Boot`服务配置了`spring.resources.add-mappings=false`，那么服务器将不会处理静态资源， smart-doc生成的`html`静态`api`文档也就不能访问，此时只需要将配置改为`true`即可。当然这种配置最好放入配置中心， 真正的生产服务器如果不希望暴露接口文档可以直接设置为`false`关闭文档。
-## 3.3 html静态api展示效果
+If the Spring Boot service is configured with `spring.resources.add-mappings=false` , the server will not process the static resources, and the html static api file generated by smart-doc will not be accessible. In this case, you only need to change the configuration to `true` . Of course, this configuration is best placed in the configuration center, the real production server if you do not want to expose the interface document can be directly set to `false` close the document.
+##  3.3 html static api display effect
 ![](https://oscimg.oschina.net/oscnet/9316ace8aa3769dc439afa19fda3a1a922c.jpg)
 
-# 最佳实践
+# Best Practices
 
-首先smart-doc的实现思路是从源码出手，源码分析上存在着许多的难点，因此对接口代码的规范度要求很高。在smart-doc开源一年多以来的反馈看，代码规范度高，碰到的问题也比较少。下面几点使用建议：
+First of all, the implementation idea of ​​smart-doc is from the source code, there are many difficulties in the source code analysis, so the specification of the interface code is very high. In the feedback of smart-doc open source for more than a year, the code specification is high and the problems encountered are relatively few. The following points use suggestions:
 
--   尽量使用独立的参数接收对象，参数接收对象尽量避免使用枚举类(包含枚举属性)和使用内部类。
--   返回对象中也不要使用枚举类和内部类，可参考阿里开发规范手册。
+- Try to use independent parameters to receive objects. Parameter receiving objects try to avoid using enumeration classes (including enumeration properties) and using inner classes.
+- Do not use enumeration classes and inner classes in the return object. 
