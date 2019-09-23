@@ -144,6 +144,7 @@ public class User {
 ```
 
 In the Controller layer, the `@RequestBody User user` used as the parameter to receive, and the request parameter document output by smart-doc:
+
 | Parameter | Type | Description | Required |Since
 | --- | --- | --- | --- |---
 | userName | string | user name | false |-
@@ -253,6 +254,7 @@ config.setRevisionLogs(
 The change is recorded in the header of the document, and the markdown style is as follows
 
 Version	|Time	|Status|Author	|Remarks
+| --- | --- | --- |---|---
 | V1.0 | 2018/12/15 | create | chen | test |
 | V2.0 | 2018/12/16 | modify | chen2 | test2 |
 
