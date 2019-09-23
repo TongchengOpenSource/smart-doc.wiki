@@ -1,10 +1,10 @@
 Smart-doc has been loved by many young Java web application developers since it was opened in China in August 2018. I am very grateful to the developers who dare to try to use Smart-doc to help them get their work done faster. It is also shared here with java web application developers around the world.
 
-#  Introduce
+#  1.Introduce
 
 Smart-doc is based on java development to solve the problem of difficult and difficult to write java web restful interface documents. It is to help java web developers to quickly generate a simple and clear way by simply writing the standard java standard comments during development. The interface documentation also allows developers to have a simple and beautiful code that is not contaminated by unnecessary code.
 
-# Features
+# 2.Features
 
 ##  2.1 JSR303 support
 
@@ -258,7 +258,7 @@ Version	|Time	|Status|Author	|Remarks
 | V1.0 | 2018/12/15 | create | chen | test |
 | V2.0 | 2018/12/16 | modify | chen2 | test2 |
 
-# Generate and display html documents in the Spring Boot project
+# 3.Generate and display html documents in the Spring Boot project
 
 Smart-doc supports direct generation of html static documents. It is recommended that the generated documents be placed in the directory of the project `src/main/resources/static/doc` . After deploying the service, go directly to http://localhost:8080/doc/api.html You can see a html document with a perfect bookmark like gitbook. The style of the document is simple and clear. The steps are as follows:
 
