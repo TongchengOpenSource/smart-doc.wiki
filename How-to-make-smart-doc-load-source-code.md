@@ -18,13 +18,13 @@ An example is as follows:
 <dependency>
      <groupId>com.github.shalousun</groupId>
      <artifactId>common-util</artifactId>
-     <version>1.8.6</version>
+     <version>1.8.7</version>
 </dependency>
 <!--Dependent library source code-->
 <dependency>
      <groupId>com.github.shalousun</groupId>
      <artifactId>common-util</artifactId>
-     <version>1.8.6</version>
+     <version>1.8.7</version>
      <classifier>sources</classifier>
      <!--Set to test, source will not be placed in the final product package when the project is released -->
      <scope>test</scope>
