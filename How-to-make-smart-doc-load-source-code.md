@@ -1,4 +1,4 @@
-Smart-doc is a tool for analyzing generated documents based entirely on source code annotations. If there is no source code, you will only see information such as field name and field type when generating the document. Here's how to get Smart-doc to load source code from outside to your current project for generating API documentation:
+Smart-doc is a tool that relies on source code annotations to analyze and generate Restful API documentation. If there is no source code, you will only see information such as field name and field type when generating the document. Here's how to get Smart-doc to load source code from outside to your current project for generating API documentation:
 
 # Load local source code via ApiConfig
 An example is as follows:
