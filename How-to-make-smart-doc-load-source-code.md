@@ -15,23 +15,7 @@ With the above configuration, smart-doc can load and analyze external source cod
 An example is as follows:
 ```
 
-<!--Yīlài de kù-->
-<dependency>
-    <groupId>com.Github.Shalousun</groupId>
-    <artifactId>common-util</artifactId>
-    <version>1.8.6</Version>
-</dependency>
-<!--Yīlài kù yuánmǎ-->
-<dependency>
-    <groupId>com.Github.Shalousun</groupId>
-    <artifactId>common-util</artifactId>
-    <version>1.8.6</Version>
-    <classifier>sources</classifier>
-    <!--Shèzhì wèi test, xiàngmù fābù shí source bù huì fàng rù zuìzhōng de chǎnpǐn bāo-->
-    <scope>test</scope>
-</dependency>
-展开
-408/5000
+
 <!--Dependent library -->
 <dependency>
      <groupId>com.github.shalousun</groupId>
