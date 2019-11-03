@@ -9,7 +9,7 @@ Public void testBuilderControllersApi() {
     List<ApiDoc> docList = ApiDocBuilder.listOfApiData(config);
 }
 ```
-The field information of the returned data is as follows:
+The fields information of the returned data is as follows:
 
 Field | Type|Description|Since
 ---|---|---|---
