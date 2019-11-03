@@ -1,4 +1,4 @@
-If you don't want to use smart-doc's current default API document template, then you can use smart-doc's open data interface to get the data of the rendered document to customize your own API documentation. Get the document data configuration as follows:
+If you don't want to use smart-doc's current default API document template, then you can use smart-doc's open data interface to get the data of the rendered document to customize your own API documentation.
 
 ```
 @Test
