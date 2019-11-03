@@ -1,4 +1,4 @@
-Smart-doc is a tool for analyzing generated documents based entirely on source code annotations. If there is no source code, you will only see information such as field name and field type when generating the document. Here's how to configure Smart-doc to load source code for other projects outside your current project:
+Smart-doc is a tool for analyzing generated documents based entirely on source code annotations. If there is no source code, you will only see information such as field name and field type when generating the document. Here's how to configure Smart-doc to load source code from other projects for  your current project:
 
 # Load local source code via ApiConfig
 An example is as follows:
