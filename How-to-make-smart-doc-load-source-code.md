@@ -14,8 +14,6 @@ With the above configuration, smart-doc can load and analyze external source cod
 # Specify the source jar package by maven classifier
 An example is as follows:
 ```
-
-
 <!--Dependent library -->
 <dependency>
      <groupId>com.github.shalousun</groupId>
