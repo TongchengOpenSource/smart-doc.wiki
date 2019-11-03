@@ -237,15 +237,15 @@ ApiConfig config = new ApiConfig();
 config.setServerUrl("http://localhost:8080");
 config.setAllInOne(true);
 config.setOutPath("d:\\md2");
-//不指定SourcePaths默认加载代码为项目src/main/java下的
-config.setSourcePaths(
-    SourcePath.path().setDesc("本项目代码").setPath("src/main/java")
+//If you do not specify SourceCodePaths, Smart-doc loads the code under this project src/main/java by default.
+config.setSourceCodePaths(
+    SourceCodePath.path().setDesc("external project source code").setPath("src/main/java")
 );
- //非必须项，只有当setAllInOne设置为true时文档变更记录才生效，
+ //Add a document change record, which is not required, and the document change record will only take effect when setAllInOne is set to true.
  //https://gitee.com/sunyurepository/ApplicationPower/issues/IPS4O
 config.setRevisionLogs(
- RevisionLog.getLog().setRevisionTime("2018/12/15").setAuthor("chen").setRemarks("测试").setStatus("创建").setVersion("V1.0"),
- RevisionLog.getLog().setRevisionTime("2018/12/16").setAuthor("chen2").setRemarks("测试2").setStatus("修改").setVersion("V2.0")
+ RevisionLog.getLog().setRevisionTime("2018/12/15").setAuthor("chen").setRemarks("test").setStatus("Create").setVersion("V1.0"),
+ RevisionLog.getLog().setRevisionTime("2018/12/16").setAuthor("chen2").setRemarks("test2").setStatus("Modify").setVersion("V2.0")
 );
 
 
