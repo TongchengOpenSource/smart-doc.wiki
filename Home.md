@@ -267,29 +267,18 @@ Smart-doc supports direct generation of html static documents. It is recommended
 Write a unit test that generates the document; the code is as follows:
 
 ```
-    /**
-     * 包括设置请求头，缺失注释的字段批量在文档生成期使用定义好的注释
-     */
     @Test
     public void testBuilderControllersApi() {
         ApiConfig config = new ApiConfig();
         config.setServerUrl("http://localhost:8080");
-        config.setStrict(true);//true会严格要求注释，推荐设置true
-        config.setOutPath(DocGlobalConstants.HTML_DOC_OUT_PATH);//输出到static/doc下
-        //不指定SourcePaths默认加载代码为项目src/main/java下的,如果项目的某一些实体来自外部代码可以一起加载
-        config.setSourcePaths(
-                SourcePath.path().setDesc("本项目代码").setPath("src/main/java")
-        );
-		//使用aes加密根据controller名称生成稳定的html文件名称，否则将直接显示controller名称
-		//因此推荐实际发布时使用aes加密文件名
-        config.setAesInfo(
-		        //自行设置aes的key和iv，由于文件名并不是全加密串，整个项目使用时请保持统一
-				//因此即便泄露了也不能根据html文件名解密出controller的名称
-                ApiAesInfo.create().setKey(KEY).setVector(IV)
-        );
-
+        //If the strict mode is set to true, Smart-doc forces that the public method in each interface in the code has a comment.
+        config.setStrict(true);
+        //Set the api document output path.
+        config.setOutPath(DocGlobalConstants.HTML_DOC_OUT_PATH);
+   
         long start = System.currentTimeMillis();
-        HtmlApiDocBuilder.builderControllersApi(config);//此处使用HtmlApiDocBuilder，ApiDocBuilder提供markdown能力
+        //HtmlApiDocBuilder is used to generate html documents, ApiDocBuilder is used to generate markdown documents, and ApiDocBuilder is used to generate AsciiDoc documents.
+        HtmlApiDocBuilder.builderControllersApi(config);
         long end = System.currentTimeMillis();
         DateTimeUtil.printRunTime(end, start);
     }
