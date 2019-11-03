@@ -4,7 +4,7 @@ Smart-doc is a tool for analyzing generated documents based entirely on source c
 An example is as follows:
 ```
 ApiConfig config = new ApiConfig();
-/ / Use SourceCodePath to set the source code path
+// Use SourceCodePath to set the source code path
 config.setSourceCodePaths(
          SourceCodePath.path().setDesc("Load external project source").setPath("E:\\Test\\Mybatis-PageHelper-master\\src\\main\\java")
 );
