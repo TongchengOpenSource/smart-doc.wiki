@@ -291,9 +291,3 @@ If the Spring Boot service is configured with `spring.resources.add-mappings=fal
 ##  3.3 html static api display effect
 ![](https://oscimg.oschina.net/oscnet/9316ace8aa3769dc439afa19fda3a1a922c.jpg)
 
-# Best Practices
-
-First of all, the implementation idea of ​​smart-doc is from the source code, there are many difficulties in the source code analysis, so the specification of the interface code is very high. In the feedback of smart-doc open source for more than a year, the code specification is high and the problems encountered are relatively few. The following points use suggestions:
-
-- Try to use independent parameters to receive objects. Parameter receiving objects try to avoid using enumeration classes (including enumeration properties) and using inner classes.
-- Do not use enumeration classes and inner classes in the return object. 
