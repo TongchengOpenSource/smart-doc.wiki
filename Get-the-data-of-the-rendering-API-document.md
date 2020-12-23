@@ -5,8 +5,10 @@ If you don't want to use smart-doc's current default API document template, then
 Public void testBuilderControllersApi() {
      // ApiConfig detailed configuration reference other documents
     ApiConfig config = new ApiConfig();
-     // Get the data to the rendering API document
-    List<ApiDoc> docList = ApiDocBuilder.listOfApiData(config);
+     // Get the api data
+    ApiAllData apiAllData = ApiDataBuilder.getApiData(config);
+    // Get the api data converted into a tree
+    ApiAllData docList = ApiDataBuilder.getApiDataTree(config);
 }
 ```
 The fields information of the returned data is as follows:
