@@ -5,6 +5,13 @@ tag | description
 ---|---
  @ignore| The ignore tag is used to filter a field on the request parameter object. After setting, smart-doc does not output the field to the request parameter list.
 @required|If you do not use the JSR303 validation specification to validate the parameter fields, you can use the @required tag to annotate the fields of the request parameter object. After the annotation, smart-doc will ask for the field to be required when outputting the parameter list.
+@mock|Used to set custom document display values in the basic object type field. After setting the value, smart-doc no longer generates random values. It is convenient to directly output delivery documents through smart-doc.
+@dubbo|Used to mark that this is a dubbo interface, so that smart-doc can scan the dubbo rpc interface to generate documents.
+@restApi|Used to support smart-doc to scan Spring Cloud Feign's defined interface to generate documentation.
+@order|It is used to set the custom sort order number of the controller interface or api entry. @order 1 means that the order number is set to 1.
+@ignoreResponseBodyAdvice|A wrapper class used to ignore ResponseBodyAdvice settings.
+@download|It is used to mark the file download method of the controller and tell smart-doc that this is a download interface.
+@page|The annotation method is used to render and return a static page. If a test is initiated when the debug page is generated, the browser will automatically open a new tab to display the page.
 
 # @ignore tag usage
 ```java
