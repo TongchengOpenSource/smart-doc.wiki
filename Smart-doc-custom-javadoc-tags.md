@@ -12,6 +12,7 @@ tag | description
 @ignoreResponseBodyAdvice|A wrapper class used to ignore ResponseBodyAdvice settings.
 @download|It is used to mark the file download method of the controller and tell smart-doc that this is a download interface.
 @page|The annotation method is used to render and return a static page. If a test is initiated when the debug page is generated, the browser will automatically open a new tab to display the page.
+@tag|@since 2.2.5, @tag is used to categorize controller methods. You can assign methods under different controllers to multiple categories, and you can also directly assign controllers to one category or multiple categories.
 
 # @ignore tag usage
 ```java
@@ -90,3 +91,40 @@ In the Spring Boot Controller, User is used as the parameter receiving object. T
 | name | string | name | false |
 | idCard | string | id card | true |
 | gender | int | gender | false|
+
+
+# @tag tag usage
+```java
+
+/**
+ * json file config test
+ * @tag dev
+ * @author cqmike 2021-07-16 14:09
+ **/
+@RestController
+public class ConfigRequestParamController {
+
+    /**
+     * get request test query param
+     * @tag test
+     * @author cqmike
+     * @return
+     */
+    @GetMapping("configQueryParamGet")
+    public void configQueryParamGet(String configQueryParam) {
+
+    }
+
+    /**
+     * post request test query param
+     *
+     * @tag test
+     * @author cqmike
+     * @return
+     */
+    @PostMapping("configQueryParamPost")
+    public void configQueryParamPost(String configQueryParam) {
+
+    }
+}
+```
